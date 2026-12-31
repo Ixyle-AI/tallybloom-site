@@ -47,11 +47,17 @@
   }
 
   function findAll(g, word) {
-    const n = g.length, found = [];
+    // a palindrome (MOM, ANNA) reads the same both ways along the same cells: count those cells once
+    const n = g.length, found = [], seen = new Set();
     for (const cells of lines(n)) {
       const s = cells.map(([r, c]) => g[r][c]).join("");
       let i = s.indexOf(word);
-      while (i !== -1) { found.push(cells.slice(i, i + word.length)); i = s.indexOf(word, i + 1); }
+      while (i !== -1) {
+        const hit = cells.slice(i, i + word.length);
+        const key = hit.map(([r, c]) => r * 100 + c).sort((a, b) => a - b).join(",");
+        if (!seen.has(key)) { seen.add(key); found.push(hit); }
+        i = s.indexOf(word, i + 1);
+      }
     }
     return found;
   }

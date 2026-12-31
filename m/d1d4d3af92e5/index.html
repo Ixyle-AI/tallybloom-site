@@ -33,8 +33,10 @@
   table.grid { border-collapse:collapse; margin:0 auto; }
   table.grid td { border:1px solid #333; text-align:center; font-weight:700; font-family: "Courier New", monospace; padding:0; }
   table.grid td.hit { background:#f3d98b; }
-  .words { columns:3; column-gap:24px; margin:18px auto 0; max-width:7in; font-size:22px; font-weight:700; }
-  .words div { break-inside:avoid; margin:3px 0; } .words div::before { content:"\2610  "; font-weight:400; }
+  .words { columns:2.1in 3; column-gap:24px; margin:18px auto 0; max-width:7in; font-size:22px; font-weight:700; }
+  .words.long { columns:3.2in 2; }
+  @media (max-width:600px) { .words { font-size:18px; } }
+  .words div { break-inside:avoid; margin:3px 0; white-space:nowrap; } .words div::before { content:"\2610  "; font-weight:400; }
   .code { font-family:"Courier New", monospace; font-size:28px; font-weight:700; line-height:1; display:flex; flex-wrap:wrap; gap:14px 18px; justify-content:center; margin-top:20px; }
   .wordbox { display:flex; gap:4px; } .cell { width:34px; text-align:center; }
   .cell .blank { border-bottom:2px solid #333; height:38px; font-size:26px; color:#1e5631; }
@@ -110,7 +112,7 @@ GRANDKIDS</textarea>
     return h + "</table>";
   }
   function wsPages(p, title, sub) {
-    const list = '<div class="words">' + p.words.slice().sort().map(w => "<div>" + w + "</div>").join("") + "</div>";
+    const list = '<div class="words' + (Math.max(...p.words.map(w => w.length)) > 11 ? " long" : "") + '">' + p.words.slice().sort().map(w => "<div>" + w + "</div>").join("") + "</div>";
     return '<section class="page">' + head(title, sub) + gridHTML(p, false) + list + '<p class="tag">Find every word. Words go across, down, diagonally, and a few go backwards.</p></section>' +
            '<section class="page">' + head("Answers", title) + gridHTML(p, true) + "</section>";
   }

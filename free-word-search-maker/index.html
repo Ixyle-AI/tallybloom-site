@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Word Search Maker - Type Your Own Words, Print in Seconds | TallyBloom</title>
+<meta name="description" content="Free printable word search maker. Type up to 10 of your own words (names, spelling words, party themes) and print a custom word search in seconds. No sign-up.">
+<link rel="canonical" href="https://ixyle-ai.github.io/tallybloom-site/free-word-search-maker/">
+<meta property="og:title" content="Free Word Search Maker - type your own words, print in seconds">
+<meta property="og:image" content="https://ixyle-ai.github.io/tallybloom-site/pins/free-maker-1.png">
+<style>
+  :root { --green:#1e5631; --cream:#f6f1e8; --ink:#1b1b1b; --red:#8e1b2b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: Lato, "Segoe UI", Arial, sans-serif; background:var(--cream); color:var(--ink); line-height:1.5; }
+  header { background:var(--green); color:#fff; padding:20px 16px; text-align:center; }
+  header h1 { margin:0; font-size:30px; } header p { margin:6px 0 0; font-size:17px; opacity:.92; }
+  main { max-width:860px; margin:0 auto; padding:16px 16px 40px; }
+  .card { background:#fff; border-radius:12px; padding:18px; margin:14px 0; box-shadow:0 1px 4px rgba(0,0,0,.08); }
+  label { display:block; font-weight:700; margin:12px 0 6px; font-size:17px; } .hint { font-weight:400; color:#555; font-size:14px; }
+  input[type=text], textarea { width:100%; font-size:18px; padding:10px; border:2px solid #cfc6b6; border-radius:8px; font-family:inherit; }
+  textarea { min-height:130px; }
+  button { font-size:19px; font-weight:700; border:0; border-radius:8px; padding:14px 22px; cursor:pointer; margin:8px 8px 0 0; }
+  .go { background:var(--green); color:#fff; } .alt { background:#e7dfd0; } .print { background:var(--red); color:#fff; }
+  #err { color:var(--red); font-weight:700; margin-top:10px; } #actions { display:none; }
+  .up { border:3px solid var(--red); } .up h2 { margin:0 0 6px; color:var(--red); font-size:22px; }
+  .up ul { margin:6px 0 10px 18px; padding:0; } .up a.btn { display:inline-block; background:var(--red); color:#fff; padding:12px 20px; border-radius:8px; font-weight:700; text-decoration:none; }
+  .page { background:#fff; margin:18px auto; padding:0.5in; width:8.5in; max-width:100%; box-shadow:0 1px 6px rgba(0,0,0,.12); }
+  .page h2 { text-align:center; font-size:28px; margin:0 0 14px; }
+  table.grid { border-collapse:collapse; margin:0 auto; }
+  table.grid td { border:1px solid #333; text-align:center; font-weight:700; font-family:"Courier New", monospace; padding:0; }
+  .words { columns:2.1in 3; column-gap:24px; margin:16px auto 0; max-width:7in; font-size:19px; font-weight:700; }
+  .words div { break-inside:avoid; white-space:nowrap; margin:3px 0; } .words div::before { content:"\2610  "; font-weight:400; }
+  .foot { text-align:center; font-size:13px; color:#777; margin-top:18px; }
+  .faq h2 { font-size:20px; } .faq p { margin:4px 0 12px; }
+  @media print { @page { size: letter; margin: 0.5in; } body { background:#fff; } header, main > .card, .noprint { display:none !important; }
+    main { padding:0; } .page { box-shadow:none; margin:0; padding:0; width:auto; } }
+</style>
+</head>
+<body>
+<header><h1>Free Word Search Maker</h1><p>Type your own words, press Make, print. Free, no sign-up.</p></header>
+<main>
+  <div class="card">
+    <label for="title">Title <span class="hint">(for example: Spelling Words Week 3, or Movie Night)</span></label>
+    <input type="text" id="title" maxlength="40" value="My Word Search">
+    <label for="words">Your words <span class="hint">(3 to 10 words, one per line or separated by commas)</span></label>
+    <textarea id="words">PIZZA
+POPCORN
+MOVIE
+FRIENDS
+SNACKS
+BLANKET
+COMEDY
+TICKETS</textarea>
+    <button class="go" id="make">Make my word search</button>
+    <div id="err"></div>
+    <div id="actions"><button class="alt" id="shuffle">Shuffle</button><button class="print" id="print">Print or save as PDF</button></div>
+  </div>
+  <div class="card up noprint">
+    <h2>Making it for someone special?</h2>
+    <p>The full <b>Personalised Puzzle Maker</b> adds what this free one leaves out:</p>
+    <ul><li>Up to 18 words, your own title and a line under it</li><li><b>Secret message</b> puzzles: hide a love note or a surprise in code</li>
+      <li>Large print sized for older eyes, plus an <b>answer page</b></li><li>No TallyBloom line on the page. Make as many as you like</li></ul>
+    <a class="btn" href="https://www.etsy.com/listing/4652530116">Get it on Etsy ($9.99)</a>
+    &nbsp; or a ready Valentine's version: <a href="https://www.etsy.com/listing/4652536529">Valentine word search</a>
+  </div>
+  <div id="out"></div>
+  <div class="card faq noprint">
+    <h2>How do I make a word search with my own words?</h2>
+    <p>Type 3 to 10 words above, press <b>Make my word search</b>, then <b>Print or save as PDF</b>. Every word is hidden exactly once, across, down, diagonally or backwards, and the filler letters are checked so no rude words appear by accident.</p>
+    <h2>Is it really free?</h2>
+    <p>Yes. No account, no email. The free version prints a small TallyBloom line at the bottom of the page.</p>
+    <h2>Can teachers use it for spelling words?</h2>
+    <p>Yes, it works well for weekly spelling or vocabulary lists. Print as many copies as your class needs.</p>
+  </div>
+</main>
+<script src="maker.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id); let seed = Math.floor(Math.random() * 1e9);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  function make() {
+    $("err").textContent = "";
+    const raw = $("words").value.split(/[\n,;]+/).filter(w => w.trim());
+    if (TBMaker.cleanWords(raw).length > 10) { $("err").textContent = "The free maker takes up to 10 words. The full Personalised Puzzle Maker takes 18."; return; }
+    let p; try { p = TBMaker.wordSearch(raw, seed); } catch (e) { $("err").textContent = e.message; return; }
+    const cell = Math.min(0.5, 7.1 / p.size), fs = Math.round(cell * 96 * 0.58);
+    let g = '<table class="grid">' + p.grid.map(row => "<tr>" + row.map(ch => '<td style="width:' + cell + "in;height:" + cell + "in;font-size:" + fs + 'px">' + ch + "</td>").join("") + "</tr>").join("") + "</table>";
+    $("out").innerHTML = '<section class="page"><h2>' + esc($("title").value.trim() || "My Word Search") + "</h2>" + g +
+      '<div class="words">' + p.words.slice().sort().map(w => "<div>" + w + "</div>").join("") + "</div>" +
+      '<p class="foot">Made free at TallyBloom &middot; personalised large print puzzles with answer pages: etsy.com/shop/TallyBloomHQ</p></section>';
+    $("actions").style.display = "block";
+  }
+  $("make").onclick = make; $("shuffle").onclick = () => { seed = Math.floor(Math.random() * 1e9); make(); };
+  $("print").onclick = () => window.print();
+})();
+</script>
+</body>
+</html>

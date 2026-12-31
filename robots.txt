@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /m/
+Sitemap: https://ixyle-ai.github.io/tallybloom-site/sitemap.xml
